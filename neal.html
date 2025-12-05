@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Neal Daniel Althaus – Galerie</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-soft: #020617;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59,130,246,0.15);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 45%, #000 100%);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Großer Name oben */
+    header {
+      width: 100%;
+      padding: 24px 16px 10px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom,
+        rgba(2,6,23,0.95),
+        rgba(2,6,23,0.75),
+        rgba(2,6,23,0)
+      );
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 7vw, 4.5rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1200px;
+      padding: 10px 16px 32px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ---------- Karussell ---------- */
+    .carousel-shell {
+      width: 100%;
+      max-width: 1100px;
+      background: radial-gradient(circle at top left, #1e293b 0, #020617 55%);
+      border-radius: 24px;
+      border: 1px solid rgba(148,163,184,0.25);
+      padding: 18px 16px 20px;
+      box-shadow:
+        0 20px 60px rgba(15,23,42,0.8),
+        0 0 0 1px rgba(15,23,42,0.9);
+    }
+
+    .carousel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 0 4px;
+      gap: 8px;
+    }
+
+    .carousel-title {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    .carousel {
+      position: relative;
+    }
+
+    .carousel-window {
+      overflow: hidden;
+      border-radius: 18px;
+      background: #000;
+      height: min(80vh, 640px);
+    }
+
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.5s ease;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .carousel-slide img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .carousel-caption {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: rgba(15,23,42,0.8);
+      color: #e5e7eb;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Pfeile */
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(15,23,42,0.78);
+      border: 1px solid rgba(148,163,184,0.6);
+      color: #e5e7eb;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .carousel-btn.prev { left: 14px; }
+    .carousel-btn.next { right: 14px; }
+
+    .carousel-btn:hover {
+      background: rgba(37,99,235,0.95);
+      box-shadow: 0 0 25px rgba(59,130,246,0.8);
+      transform: translateY(-50%) scale(1.04);
+    }
+
+    /* Punkte */
+    .carousel-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .carousel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      background: #4b5563;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+
+    .carousel-dot.active {
+      width: 22px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(59,130,246,0.9);
+    }
+
+    @media (max-width: 640px) {
+      .carousel-window {
+        height: min(70vh, 520px);
+      }
+      .carousel-shell {
+        padding: 14px 10px 16px;
+      }
+      .carousel-btn.prev { left: 8px; }
+      .carousel-btn.next { right: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>NEAL&nbsp;DANIEL&nbsp;ALTHAUS</h1>
+    <p>GALERIE</p>
+  </header>
+
+  <main>
+    <div class="carousel-shell">
+      <div class="carousel-header">
+        <div class="carousel-title">Bilder</div>
+        <div class="badge">Swipe / Click</div>
+      </div>
+
+      <div class="carousel" id="neal-carousel">
+        <button class="carousel-btn prev" type="button" aria-label="Vorheriges Bild">‹</button>
+
+        <div class="carousel-window">
+          <div class="carousel-track">
+            <!-- ALLE BILDER – Dateinamen im Ordner img -->
+            <div class="carousel-slide">
+              <img src="img/freepik__a-digital-illustration-of-neal2-depicted-as-a-futu__90218.jpeg"
+                   alt="Neal spielt Schach mit einem futuristischen Pferd">
+              <div class="carousel-caption">Future Chess</div>
+            </div>
+
+            <div class="carousel-slide">
+              <img src="img/freepik__full-body-photograph-of-neal2-a-young-middle-easte__90211.jpeg"
+                   alt="Neal im Herbstpark">
+              <div class="carousel-caption">Herbstspaziergang</div>
+            </div>
+
+            <div class="carousel-slide">
+              <img src="img/freepik__full-body-shot-of-neal2-an-asian-man-with-black-ha__90212.jpeg"
+                   alt="Neal im Anzug vor grünem Hintergrund">
+              <div class="carousel-caption">Formal Look</div>
+            </div>
+
+            <div class="carousel-slide">
+              <img src="img/freepik__neal-as-postman-neal2-handing-envelope-detailed-ma__90203.jpeg"
+                   alt="Neal als Postbote">
+              <div class="carousel-caption">Postbote</div>
+            </div>
+
+            <div class="carousel-slide">
+              <img src="img/freepik__neal2-a-graffiti-art-of-neal2-depicted-as-a-cool-u__90213.jpeg"
+                   alt="Neal vor Graffiti-Wand">
+              <div class="carousel-caption">Streetstyle</div>
+            </div>
+
+            <div class="carousel-slide">
+              <img src="img/freepik__neal2-a-honey-chocolate-bar-natural-lighting-frien__90210.jpeg"
+                   alt="Neal mit Schokoladentafel">
+              <div class="carousel-caption">Schoko-Lover</div>
+            </div>
+
+            <div class="carousel-slide">
+              <img src="img/freepik__neal2-aesthetic-picture-skiing-with-helmet-closeup__90207.jpeg"
+                   alt="Neal beim Skifahren">
+              <div class="carousel-caption">Ski-Action</div>
+            </div>
+
+            <div class="carousel-slide">
+              <img src="img/freepik__neal2-dancing-gracefully-in-a-grand-ballroom-adorn__90214.jpeg"
+                   alt="Neal tanzt im Ballsaal">
+              <div class="carousel-caption">Ballsaal</div>
+            </div>
+
+            <div class="carousel-slide">
+              <img src="img/freepik__neal2-dancing-in-a-neonlit-tokyo-street-at-night-s__90215.jpeg"
+                   alt="Neal in Tokio bei Nacht">
+              <div class="carousel-caption">Tokio Night</div>
+            </div>
+
+            <div class="carousel-slide">
+              <img src="img/freepik__neal2-half-robot-in-a-desolate-desert-landscape-sa__90217.jpeg"
+                   alt="Neal als Halb-Roboter in der Wüste">
+              <div class="carousel-caption">Desert Cyborg</div>
+            </div>
+
+            <div class="carousel-slide">
+              <img src="img/freepik__neal2-img1-are-riding-on-dinasours-in-space-super-__90208.jpeg"
+                   alt="Neal reitet einen Dinosaurier im Weltall">
+              <div class="carousel-caption">Dino im All</div>
+            </div>
+
+            <div class="carousel-slide">
+              <img src="img/freepik__neal2-neal-2-holding-world-cup-trophy-in-a-footbal__90216.jpeg"
+                   alt="Neal mit Weltpokal im Stadion">
+              <div class="carousel-caption">Weltpokal</div>
+            </div>
+
+            <div class="carousel-slide">
+              <img src="img/freepik__neal2-slim-34yearold-swiss-man-dark-jeans-hoodie-w__90205.jpeg"
+                   alt="Neal am Laptop vor Stadtfenster">
+              <div class="carousel-caption">City Work</div>
+            </div>
+
+            <div class="carousel-slide">
+              <img src="img/freepik__on-the-top-of-a-mountain-neal2-golden-sunrise-illu__90204.jpeg"
+                   alt="Neal am Berg bei Sonnenaufgang">
+              <div class="carousel-caption">Bergsonne</div>
+            </div>
+
+            <div class="carousel-slide">
+              <img src="img/freepik__young-male-it-apprentice-neal2-at-desk-with-laptop__90206.jpeg"
+                   alt="Neal im Büro mit Laptop">
+              <div class="carousel-caption">IT-Job</div>
+            </div>
+
+            <div class="carousel-slide">
+              <img src="img/freepik_edit_neal-holding-a-laptopneal2.jpeg"
+                   alt="Neal mit Gerät in der Hand">
+              <div class="carousel-caption">Selfie</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-btn next" type="button" aria-label="Nächstes Bild">›</button>
+      </div>
+
+      <div class="carousel-dots" id="neal-carousel-dots"></div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const carousel = document.getElementById('neal-carousel');
+      const track = carousel.querySelector('.carousel-track');
+      const slides = Array.from(track.children);
+      const prevBtn = carousel.querySelector('.prev');
+      const nextBtn = carousel.querySelector('.next');
+      const dotsContainer = document.getElementById('neal-carousel-dots');
+
+      let currentIndex = 0;
+
+      // Dots dynamisch erzeugen
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+        dot.addEventListener('click', () => updateCarousel(i));
+        dotsContainer.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsContainer.children);
+
+      function updateCarousel(index) {
+        if (index < 0) index = slides.length - 1;
+        if (index >= slides.length) index = 0;
+
+        const offset = -index * 100;
+        track.style.transform = 'translateX(' + offset + '%)';
+
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === index);
+        });
+
+        currentIndex = index;
+      }
+
+      nextBtn.addEventListener('click', () => {
+        updateCarousel(currentIndex + 1);
+      });
+
+      prevBtn.addEventListener('click', () => {
+        updateCarousel(currentIndex - 1);
+      });
+
+      // Optional: Auto-Play (auskommentieren, wenn du es nicht willst)
+      /*
+      setInterval(() => {
+        updateCarousel(currentIndex + 1);
+      }, 5000);
+      */
+
+      updateCarousel(0);
+    })();
+  </script>
+</body>
+</html>
